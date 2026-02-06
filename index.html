@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoVault | Conversor Neural de Moedas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="matrix-bg"></div>
+
+    <div class="container">
+        <!-- Header com identidade -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-bracket">[</span>
+                    <span class="logo-text">CRYPTOVAULT</span>
+                    <span class="logo-bracket">]</span>
+                </div>
+                <div class="status-bar">
+                    <span class="status-dot active"></span>
+                    <span class="status-text">SISTEMA OPERACIONAL</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main converter -->
+        <main class="converter-panel">
+            <!-- Seção de conversão -->
+            <section class="converter-section">
+                <div class="section-header">
+                    <h2>Terminal de Câmbio</h2>
+                    <span class="glitch" data-text="v2.4.1">v2.4.1</span>
+                </div>
+
+                <!-- Input de entrada -->
+                <div class="input-group">
+                    <label for="amount" class="input-label">Quantidade para converter:</label>
+                    <div class="input-wrapper">
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="0.00"
+                            value="1"
+                            class="input-field"
+                            min="0"
+                            step="0.01"
+                        >
+                        <span class="input-unit">BTC</span>
+                    </div>
+                </div>
+
+                <!-- Seleção de moedas -->
+                <div class="currency-selector">
+                    <div class="currency-box from-box">
+                        <label for="fromCrypto" class="currency-label">De:</label>
+                        <select id="fromCrypto" class="currency-select">
+                            <option value="bitcoin">Bitcoin (BTC)</option>
+                            <option value="ethereum">Ethereum (ETH)</option>
+                            <option value="cardano">Cardano (ADA)</option>
+                            <option value="ripple">Ripple (XRP)</option>
+                            <option value="solana">Solana (SOL)</option>
+                            <option value="polkadot">Polkadot (DOT)</option>
+                            <option value="dogecoin">Dogecoin (DOGE)</option>
+                            <option value="litecoin">Litecoin (LTC)</option>
+                            <option value="polygon">Polygon (MATIC)</option>
+                            <option value="chainlink">Chainlink (LINK)</option>
+                        </select>
+                    </div>
+
+                    <button class="swap-btn" id="swapBtn" title="Inverter conversão">
+                        <span class="swap-icon">⇄</span>
+                    </button>
+
+                    <div class="currency-box to-box">
+                        <label for="toCurrency" class="currency-label">Para:</label>
+                        <select id="toCurrency" class="currency-select">
+                            <option value="usd">USD ($)</option>
+                            <option value="eur">EUR (€)</option>
+                            <option value="gbp">GBP (£)</option>
+                            <option value="jpy">JPY (¥)</option>
+                            <option value="brl">BRL (R$)</option>
+                            <option value="aud">AUD (A$)</option>
+                            <option value="cad">CAD (C$)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Resultado -->
+                <div class="result-container">
+                    <div class="result-display">
+                        <div class="result-label">VALOR CONVERTIDO</div>
+                        <div class="result-value">
+                            <span id="resultValue" class="result-number">0.00</span>
+                            <span id="resultCurrency" class="result-currency">USD</span>
+                        </div>
+                    </div>
+                    <div class="result-info">
+                        <span class="info-text">Taxa de câmbio atualizada em:</span>
+                        <span id="updateTime" class="info-time">--:--</span>
+                    </div>
+                </div>
+
+                <!-- Botão de conversão -->
+                <button class="convert-btn" id="convertBtn">
+                    <span class="btn-text">EXECUTAR CONVERSÃO</span>
+                    <span class="btn-loading" id="btnLoading" style="display: none;">●</span>
+                </button>
+            </section>
+
+            <!-- Seção de detalhes da moeda -->
+            <section class="details-section">
+                <div class="section-header">
+                    <h2>Inteligência do Mercado</h2>
+                    <span class="pulse"></span>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <span class="detail-label">Preço Atual (USD)</span>
+                        <span class="detail-value" id="detailPrice">$--</span>
+                    </div>
+
+                    <div class="detail-card">
+                        <span class="detail-label">Variação 24h</span>
+                        <span class="detail-value" id="detailChange24">--%</span>
+                    </div>
+
+                    <div class="detail-card">
+                        <span class="detail-label">Cap. de Mercado</span>
+                        <span class="detail-value" id="detailMarketCap">$--</span>
+                    </div>
+
+                    <div class="detail-card">
+                        <span class="detail-label">Vol. 24h</span>
+                        <span class="detail-value" id="detailVolume">$--</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção de notificações -->
+            <section class="notifications-section">
+                <div class="section-header">
+                    <h2>Log do Sistema</h2>
+                </div>
+                <div class="log-container" id="logContainer">
+                    <div class="log-entry entry-info">
+                        [INIT] CryptoVault inicializado com sucesso
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-text">NEURAL EXCHANGE PROTOCOL v2.4.1 | Data atualizada em tempo real | Powered by CoinGecko API</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
